@@ -13,9 +13,9 @@ const CONTACT = {
 const categories = ['Sve', 'Rušenja', 'Šut & odvoz', 'Čišćenje', 'Dvorište', 'Brod & wash', 'Selidbe', 'MARKETING'];
 const services = [
   { title: 'Rušenja', description: 'Stanovi, kupaonice, zidovi i štemanje.', image: '/plakati/rusenje-horizontal.webp', alt: 'Originalni EtoMe plakat: Rušenje' },
-  { title: 'Šut & odvoz', description: 'Odvoz šute i otpada – toboganom direkt u kombi.', image: '/plakati/sut-odvoz.jpg', alt: 'Originalni EtoMe plakat: Šut i odvoz' },
+  { title: 'Šut & odvoz', description: 'Odvoz šute i otpada – toboganom direkt u kombi.', image: '/plakati/sut-odvoz-horizontal.webp', alt: 'Originalni EtoMe plakat: Šut i odvoz' },
   { title: 'Čišćenje', description: 'Stanovi i prostori spremni za majstore.', image: '/plakati/ciscenje-horizontal.webp', alt: 'Originalni EtoMe plakat: Čišćenje' },
-  { title: 'Dvorište', description: 'Košnja, krčenje, okućnice, maslinici i dvorišta.', image: '/plakati/dvoriste.jpeg', alt: 'Originalni EtoMe plakat: Dvorište' },
+  { title: 'Dvorište', description: 'Košnja, krčenje, okućnice, maslinici i dvorišta.', image: '/plakati/dvoriste-horizontal.webp', alt: 'Originalni EtoMe plakat: Dvorište' },
   { title: 'Brod & wash', description: 'Peremo brode, kamen, bazen i sve što trpi pranje.', image: '/plakati/pranje-horizontal.webp', alt: 'Originalni EtoMe plakat: Pranje broda, kamena i bazena' },
   { title: 'Selidbe', description: 'Namještaj, stvari i odvoz bez filozofije.', image: '/plakati/selidbe-horizontal.webp', alt: 'Originalni EtoMe plakat: Selidbe' },
   {
