@@ -1,0 +1,17 @@
+.gallery { margin-bottom: 22px; min-width: 0; }
+.figure { margin: 0; }
+.stage { background: #080808; border: 1px solid #393939; border-radius: 12px; overflow: hidden; display: grid; place-items: center; height: clamp(220px, 42vh, 400px); touch-action: pan-y; }
+.photo { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.caption { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; line-height: 1.5; padding: 12px 0; color: #ddd; }
+.count { color: #ffd400; font-weight: 800; white-space: nowrap; }
+.label { background: #ffd400; color: #111; border-radius: 4px; padding: 2px 6px; font-size: 12px; }
+.controls { display: flex; justify-content: space-between; gap: 8px; }
+.controls button { min-height: 44px; padding: 10px 14px; border: 1px solid #ffd400; border-radius: 10px; background: #202020; color: #ffd400; font-weight: 800; cursor: pointer; }
+.thumbnails { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.thumbnails button { position: relative; border: 2px solid #555; border-radius: 8px; padding: 2px; background: #111; cursor: pointer; overflow: hidden; }
+.thumbnails button[aria-pressed='true'] { border-color: #ffd400; }
+.thumbnails img { display: block; object-fit: cover; width: 72px; height: 60px; }
+.thumbnails span { position: absolute; bottom: 2px; left: 2px; right: 2px; background: #111e; color: #ffd400; font-size: 9px; padding: 3px 0; }
+.hint { color: #bbb; font-size: 13px; line-height: 1.5; margin: 10px 0 0; }
+.gallery button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 480px) { .thumbnails img { width: 60px; height: 52px; } .controls button { padding: 10px; } }

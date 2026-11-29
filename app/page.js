@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import ServiceGallery from './components/ServiceGallery';
+import { servicePhotos } from './service-photos.mjs';
 
 const CONTACT = {
   phone: '+385981947591',
@@ -20,6 +22,7 @@ const services = [
 const actionStyle = { display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 48, borderRadius: 12, padding: '12px 14px', textDecoration: 'none', fontWeight: 900, textAlign: 'center' };
 
 export default function Home() {
+  const serviceDialog = useRef(null);
   const [active, setActive] = useState('Sve');
   const [selectedService, setSelectedService] = useState(null);
   const [chatOpen, setChatOpen] = useState(false);
@@ -37,6 +40,22 @@ export default function Home() {
     window.addEventListener('keydown', onKeyDown);
     return () => { document.body.style.overflow = previousOverflow; window.removeEventListener('keydown', onKeyDown); };
   }, [selectedService, chatOpen]);
+
+  useEffect(() => {
+    if (!selectedService) return;
+    const opener = document.activeElement;
+    const dialog = serviceDialog.current;
+    dialog.querySelector('button')?.focus();
+    const trapFocus = (event) => {
+      if (event.key !== 'Tab') return;
+      const items = dialog.querySelectorAll('button, a[href]');
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    dialog.addEventListener('keydown', trapFocus);
+    return () => { dialog.removeEventListener('keydown', trapFocus); opener?.focus(); };
+  }, [selectedService]);
 
   async function sendMessage() {
     const text = input.trim();
@@ -85,9 +104,14 @@ export default function Home() {
       <footer style={{ borderTop: '1px solid #292929', padding: '24px 20px 40px', color: '#aaa', textAlign: 'center' }}>EtoMe24h · Split • Dalmacija · <a href={`tel:${CONTACT.phone}`} style={{ color: '#ffd400' }}>{CONTACT.displayPhone}</a></footer>
 
       {selectedService && <div role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedService(null); }} style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,.82)', backdropFilter: 'blur(6px)' }}>
-        <section role="dialog" aria-modal="true" aria-labelledby="service-modal-title" style={{ width: 'min(100%, 620px)', maxHeight: 'min(92vh, 850px)', overflowY: 'auto', background: '#151515', color: '#fff', border: '1px solid #393939', borderRadius: 22, boxShadow: '0 25px 90px rgba(0,0,0,.65)' }}>
-          <div style={{ position: 'relative' }}><img src={selectedService.image} alt={selectedService.alt} style={{ display: 'block', width: '100%', height: 'clamp(320px, 55vh, 480px)', objectFit: 'contain', background: '#222' }} /><button type="button" onClick={() => setSelectedService(null)} aria-label="Zatvori detalje" style={{ position: 'absolute', top: 12, right: 12, width: 42, height: 42, border: 0, borderRadius: 999, background: '#111', color: '#fff', fontSize: 28, cursor: 'pointer' }}>×</button></div>
-          <div style={{ padding: 22 }}><h2 id="service-modal-title" style={{ color: '#ffd400', fontSize: 30, margin: '0 0 10px' }}>{selectedService.title}</h2><p style={{ color: '#ddd', lineHeight: 1.65, fontSize: 17, margin: '0 0 20px' }}>{selectedService.description} Svaki posao procjenjujemo pojedinačno. Pošalji nam upit i dogovorit ćemo detalje.</p>
+        <section ref={serviceDialog} role="dialog" aria-modal="true" aria-labelledby="service-modal-title" style={{ width: 'min(100%, 620px)', maxHeight: 'min(92vh, 850px)', overflowY: 'auto', background: '#151515', color: '#fff', border: '1px solid #393939', borderRadius: 22, boxShadow: '0 25px 90px rgba(0,0,0,.65)' }}>
+          <div style={{ position: 'sticky', top: 0, zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '14px 22px', background: '#151515', borderBottom: '1px solid #393939' }}>
+            <h2 id="service-modal-title" style={{ color: '#ffd400', fontSize: 28, margin: 0 }}>{selectedService.title}</h2>
+            <button type="button" onClick={() => setSelectedService(null)} aria-label="Zatvori detalje" style={{ flexShrink: 0, width: 44, height: 44, border: '1px solid #555', borderRadius: 999, background: '#111', color: '#fff', fontSize: 28, cursor: 'pointer' }}>×</button>
+          </div>
+          <div style={{ padding: 22 }}>
+            {servicePhotos[selectedService.title] ? <ServiceGallery key={selectedService.title} title={selectedService.title} photos={servicePhotos[selectedService.title]} /> : <img src={selectedService.image} alt={selectedService.alt} style={{ display: 'block', width: '100%', height: 'clamp(320px, 55vh, 480px)', objectFit: 'contain', background: '#222', marginBottom: 20 }} />}
+            <p style={{ color: '#ddd', lineHeight: 1.65, fontSize: 17, margin: '0 0 20px' }}>{selectedService.description} Svaki posao procjenjujemo pojedinačno. Pošalji nam upit i dogovorit ćemo detalje.</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 10 }}><a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" style={{ ...actionStyle, background: '#25d366', color: '#07180c' }}>WhatsApp</a><a href={`mailto:${CONTACT.email}`} style={{ ...actionStyle, background: '#ffd400', color: '#111' }}>E-mail</a><a href={`tel:${CONTACT.phone}`} style={{ ...actionStyle, background: '#fff', color: '#111' }}>Poziv · {CONTACT.displayPhone}</a></div>
           </div>
         </section>
