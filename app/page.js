@@ -10,7 +10,7 @@ const CONTACT = {
   email: 'etome.24h@gmail.com',
   whatsapp: 'https://wa.me/385981947591',
 };
-const categories = ['Sve', 'Rušenja', 'Šut & odvoz', 'Čišćenje', 'Dvorište', 'Brod & wash', 'Selidbe'];
+const categories = ['Sve', 'Rušenja', 'Šut & odvoz', 'Čišćenje', 'Dvorište', 'Brod & wash', 'Selidbe', 'Marketing'];
 const services = [
   { title: 'Rušenja', description: 'Stanovi, kupaonice, zidovi i štemanje.', image: '/plakati/rusenje.jpeg', alt: 'Originalni EtoMe plakat: Rušenje' },
   { title: 'Šut & odvoz', description: 'Odvoz šute i otpada – toboganom direkt u kombi.', image: '/plakati/sut-odvoz.jpg', alt: 'Originalni EtoMe plakat: Šut i odvoz' },
@@ -18,6 +18,7 @@ const services = [
   { title: 'Dvorište', description: 'Košnja, krčenje, okućnice, maslinici i dvorišta.', image: '/plakati/dvoriste.jpeg', alt: 'Originalni EtoMe plakat: Dvorište' },
   { title: 'Brod & wash', description: 'Peremo brode, kamen, bazen i sve što trpi pranje.', image: '/plakati/pranje.webp', alt: 'Originalni EtoMe plakat: Pranje broda, kamena i bazena' },
   { title: 'Selidbe', description: 'Namještaj, stvari i odvoz bez filozofije.', image: '/plakati/selidbe.jpeg', alt: 'Originalni EtoMe plakat: Selidbe' },
+  { title: 'Marketing', description: 'Promotivni Reels, obrada fotografija i sadržaj za društvene mreže.', image: '/plakati/marketing.svg', alt: 'EtoMe24h plakat: Marketing', details: 'Tvoj posao zaslužuje da se vidi. Izrađujemo kratke promotivne Reels videe, obrađujemo fotografije i videozapise te pripremamo sadržaj za Instagram, TikTok i Facebook. Pošalji nam svoje fotografije ili snimke i dogovorit ćemo kako najbolje predstaviti tvoj posao.' },
 ];
 const actionStyle = { display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 48, borderRadius: 12, padding: '12px 14px', textDecoration: 'none', fontWeight: 900, textAlign: 'center' };
 
@@ -82,7 +83,7 @@ export default function Home() {
       <section style={{ maxWidth: 1100, margin: '0 auto', padding: '72px 20px 42px' }}>
         <div style={{ display: 'inline-block', padding: '7px 12px', border: '1px solid #ffd400', borderRadius: 999, color: '#ffd400', fontWeight: 800, marginBottom: 18 }}>SPLIT • DALMACIJA</div>
         <h1 style={{ fontSize: 'clamp(44px, 8vw, 86px)', lineHeight: .92, letterSpacing: -4, margin: 0, maxWidth: 900 }}>NEMA ČEKANJA.<br /><span style={{ color: '#ffd400' }}>NEMA IZGOVORA.</span></h1>
-        <p style={{ fontSize: 21, color: '#c9c9c9', maxWidth: 650, lineHeight: 1.5 }}>Rušenja, šut, čišćenje, dvorišta, brodovi, pranje i selidbe. Jedan poziv i krećemo.</p>
+        <p style={{ fontSize: 21, color: '#c9c9c9', maxWidth: 650, lineHeight: 1.5 }}>Rušenja, šut, čišćenje, dvorišta, brodovi, pranje, selidbe i marketing. Jedan poziv i krećemo.</p>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 26 }}>
           <a href={`tel:${CONTACT.phone}`} style={{ background: '#ffd400', color: '#111', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 950 }}>POZOVI ETO.ME →</a>
           <a href="https://etome.app/register" target="_blank" rel="noopener noreferrer" style={{ background: '#fff', color: '#111', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 900 }}>📱 ETO.ME APP →</a>
@@ -111,7 +112,7 @@ export default function Home() {
           </div>
           <div style={{ padding: 22 }}>
             {servicePhotos[selectedService.title] ? <ServiceGallery key={selectedService.title} title={selectedService.title} photos={servicePhotos[selectedService.title]} /> : <img src={selectedService.image} alt={selectedService.alt} style={{ display: 'block', width: '100%', height: 'clamp(320px, 55vh, 480px)', objectFit: 'contain', background: '#222', marginBottom: 20 }} />}
-            <p style={{ color: '#ddd', lineHeight: 1.65, fontSize: 17, margin: '0 0 20px' }}>{selectedService.description} Svaki posao procjenjujemo pojedinačno. Pošalji nam upit i dogovorit ćemo detalje.</p>
+            <p style={{ color: '#ddd', lineHeight: 1.65, fontSize: 17, margin: '0 0 20px' }}>{selectedService.details || `${selectedService.description} Svaki posao procjenjujemo pojedinačno. Pošalji nam upit i dogovorit ćemo detalje.`}</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 10 }}><a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" style={{ ...actionStyle, background: '#25d366', color: '#07180c' }}>WhatsApp</a><a href={`mailto:${CONTACT.email}`} style={{ ...actionStyle, background: '#ffd400', color: '#111' }}>E-mail</a><a href={`tel:${CONTACT.phone}`} style={{ ...actionStyle, background: '#fff', color: '#111' }}>Poziv · {CONTACT.displayPhone}</a></div>
           </div>
         </section>
