@@ -10,7 +10,7 @@ const CONTACT = {
   email: 'etome.24h@gmail.com',
   whatsapp: 'https://wa.me/385981947591',
 };
-const categories = ['Sve', 'Rušenja', 'Šut & odvoz', 'Čišćenje', 'Dvorište', 'Brod & wash', 'Selidbe'];
+const categories = ['Sve', 'Rušenja', 'Šut & odvoz', 'Čišćenje', 'Dvorište', 'Brod & wash', 'Selidbe', 'MARKETING'];
 const services = [
   { title: 'Rušenja', description: 'Stanovi, kupaonice, zidovi i štemanje.', image: '/plakati/rusenje.jpeg', alt: 'Originalni EtoMe plakat: Rušenje' },
   { title: 'Šut & odvoz', description: 'Odvoz šute i otpada – toboganom direkt u kombi.', image: '/plakati/sut-odvoz.jpg', alt: 'Originalni EtoMe plakat: Šut i odvoz' },
@@ -18,6 +18,24 @@ const services = [
   { title: 'Dvorište', description: 'Košnja, krčenje, okućnice, maslinici i dvorišta.', image: '/plakati/dvoriste.jpeg', alt: 'Originalni EtoMe plakat: Dvorište' },
   { title: 'Brod & wash', description: 'Peremo brode, kamen, bazen i sve što trpi pranje.', image: '/plakati/pranje.webp', alt: 'Originalni EtoMe plakat: Pranje broda, kamena i bazena' },
   { title: 'Selidbe', description: 'Namještaj, stvari i odvoz bez filozofije.', image: '/plakati/selidbe.jpeg', alt: 'Originalni EtoMe plakat: Selidbe' },
+  {
+    title: 'MARKETING',
+    description: 'Tvoj posao zaslužuje da se vidi!',
+    image: '/plakati/marketing.png',
+    alt: 'Originalni EtoMe plakat: Marketing – Tvoj posao zaslužuje da se vidi!',
+    details: {
+      heading: 'MARKETING – Tvoj posao zaslužuje da se vidi!',
+      items: [
+        'Izrada promotivnih Reels videa',
+        'Obrada fotografija i videozapisa',
+        'Sadržaj za Instagram, TikTok i Facebook',
+        'Promocija malih tvrtki i obrta',
+        'Kreativno predstavljanje proizvoda, usluga i nekretnina',
+      ],
+      description: 'Ti pošalješ fotografije i snimke, a mi ih pretvaramo u promotivni sadržaj za tvoj posao.',
+      cta: 'Javi nam se i pokaži svoj posao!',
+    },
+  },
 ];
 const actionStyle = { display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 48, borderRadius: 12, padding: '12px 14px', textDecoration: 'none', fontWeight: 900, textAlign: 'center' };
 
@@ -111,7 +129,12 @@ export default function Home() {
           </div>
           <div style={{ padding: 22 }}>
             {servicePhotos[selectedService.title] ? <ServiceGallery key={selectedService.title} title={selectedService.title} photos={servicePhotos[selectedService.title]} /> : <img src={selectedService.image} alt={selectedService.alt} style={{ display: 'block', width: '100%', height: 'clamp(320px, 55vh, 480px)', objectFit: 'contain', background: '#222', marginBottom: 20 }} />}
-            <p style={{ color: '#ddd', lineHeight: 1.65, fontSize: 17, margin: '0 0 20px' }}>{selectedService.description} Svaki posao procjenjujemo pojedinačno. Pošalji nam upit i dogovorit ćemo detalje.</p>
+            {selectedService.details ? <div style={{ color: '#ddd', lineHeight: 1.65, fontSize: 17, marginBottom: 20 }}>
+              <h3 style={{ color: '#ffd400', fontSize: 21, margin: '0 0 16px' }}>{selectedService.details.heading}</h3>
+              <ul style={{ paddingLeft: 22, margin: '0 0 16px' }}>{selectedService.details.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              <p>{selectedService.details.description}</p>
+              <p style={{ color: '#ffd400', fontWeight: 900, marginBottom: 0 }}>{selectedService.details.cta}</p>
+            </div> : <p style={{ color: '#ddd', lineHeight: 1.65, fontSize: 17, margin: '0 0 20px' }}>{selectedService.description} Svaki posao procjenjujemo pojedinačno. Pošalji nam upit i dogovorit ćemo detalje.</p>}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 10 }}><a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" style={{ ...actionStyle, background: '#25d366', color: '#07180c' }}>WhatsApp</a><a href={`mailto:${CONTACT.email}`} style={{ ...actionStyle, background: '#ffd400', color: '#111' }}>E-mail</a><a href={`tel:${CONTACT.phone}`} style={{ ...actionStyle, background: '#fff', color: '#111' }}>Poziv · {CONTACT.displayPhone}</a></div>
           </div>
         </section>
