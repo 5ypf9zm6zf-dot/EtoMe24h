@@ -19,9 +19,8 @@ export const servicePhotos = {
     { file: '12-poslije-o-i-eno-drugi-kut-podruma.jpg', caption: 'Očišćen podrum — drugi kut', stage: 'POSLIJE' },
   ],
   'Brod & wash': [
-    { file: 'brod-wash-01.jpg', caption: 'Brod & wash — fotografija stvarnog posla 1' },
-    { file: 'brod-wash-02.jpg', caption: 'Brod & wash — fotografija stvarnog posla 2' },
-    { file: 'brod-wash-03.jpg', caption: 'Brod & wash — fotografija stvarnog posla 3' },
+    { file: 'brod-wash-01.jpg', caption: 'Pranje vanjske kamene površine' },
+    { file: 'brod-wash-02.jpg', caption: 'Vanjska površina uz klimatizacijske uređaje' },
     { file: 'brod-wash-04.jpg', caption: 'Paluba i kokpit broda' },
     { file: 'brod-wash-05.jpg', caption: 'Detalj boka broda' },
     { file: 'brod-wash-06.jpg', caption: 'Bokobrani — tragovi uporabe na površini' },
