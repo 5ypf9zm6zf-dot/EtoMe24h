@@ -21,7 +21,7 @@ const services = [
   {
     title: 'MARKETING',
     description: 'Tvoj posao zaslužuje da se vidi!',
-    image: '/plakati/marketing.png',
+    image: '/plakati/marketing-horizontal.png',
     alt: 'EtoMe24h – 7. Marketing: Digitalna snaga vašeg posla!',
     details: {
       heading: 'MARKETING – Tvoj posao zaslužuje da se vidi!',
