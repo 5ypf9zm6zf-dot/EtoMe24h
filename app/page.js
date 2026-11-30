@@ -12,17 +12,17 @@ const CONTACT = {
 };
 const categories = ['Sve', 'Rušenja', 'Šut & odvoz', 'Čišćenje', 'Dvorište', 'Brod & wash', 'Selidbe', 'MARKETING'];
 const services = [
-  { title: 'Rušenja', description: 'Stanovi, kupaonice, zidovi i štemanje.', image: '/plakati/rusenje-horizontal.webp', alt: 'Originalni EtoMe plakat: Rušenje' },
-  { title: 'Šut & odvoz', description: 'Odvoz šute i otpada – toboganom direkt u kombi.', image: '/plakati/sut-odvoz.jpg', alt: 'Originalni EtoMe plakat: Šut i odvoz' },
-  { title: 'Čišćenje', description: 'Stanovi i prostori spremni za majstore.', image: '/plakati/ciscenje-horizontal.webp', alt: 'Originalni EtoMe plakat: Čišćenje' },
-  { title: 'Dvorište', description: 'Košnja, krčenje, okućnice, maslinici i dvorišta.', image: '/plakati/dvoriste.jpeg', alt: 'Originalni EtoMe plakat: Dvorište' },
-  { title: 'Brod & wash', description: 'Peremo brode, kamen, bazen i sve što trpi pranje.', image: '/plakati/pranje-horizontal.webp', alt: 'Originalni EtoMe plakat: Pranje broda, kamena i bazena' },
-  { title: 'Selidbe', description: 'Namještaj, stvari i odvoz bez filozofije.', image: '/plakati/selidbe-horizontal.webp', alt: 'Originalni EtoMe plakat: Selidbe' },
+  { title: 'Rušenja', description: 'Stanovi, kupaonice, zidovi i štemanje.', image: '/plakati/rusenje-2026-11-30.webp', alt: 'Originalni EtoMe plakat: Rušenje' },
+  { title: 'Šut & odvoz', description: 'Odvoz šute i otpada – toboganom direkt u kombi.', image: '/plakati/sut-odvoz-2026-11-30.webp', alt: 'Originalni EtoMe plakat: Šut i odvoz' },
+  { title: 'Čišćenje', description: 'Stanovi i prostori spremni za majstore.', image: '/plakati/ciscenje-2026-11-30.webp', alt: 'Originalni EtoMe plakat: Čišćenje' },
+  { title: 'Dvorište', description: 'Košnja, krčenje, okućnice, maslinici i dvorišta.', image: '/plakati/dvoriste-2026-11-30.webp', alt: 'Originalni EtoMe plakat: Dvorište' },
+  { title: 'Brod & wash', description: 'Peremo brode, kamen, bazen i sve što trpi pranje.', image: '/plakati/pranje-2026-11-30.webp', alt: 'Originalni EtoMe plakat: Pranje broda, kamena i bazena' },
+  { title: 'Selidbe', description: 'Namještaj, stvari i odvoz bez filozofije.', image: '/plakati/selidbe-2026-11-30.webp', alt: 'Originalni EtoMe plakat: Selidbe' },
   {
     title: 'MARKETING',
     description: 'Tvoj posao zaslužuje da se vidi!',
-    image: '/plakati/marketing.png',
-    alt: 'Originalni EtoMe plakat: Marketing – Tvoj posao zaslužuje da se vidi!',
+    image: '/plakati/marketing-2026-11-30.webp',
+    alt: 'EtoMe24h – Marketing: WWW, Reels, društvene mreže, plakati i digitalna promocija',
     details: {
       heading: 'MARKETING – Tvoj posao zaslužuje da se vidi!',
       items: [
@@ -112,9 +112,9 @@ export default function Home() {
         <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 18 }}>
           {categories.map((category) => <button key={category} onClick={() => setActive(category)} style={{ whiteSpace: 'nowrap', border: active === category ? '2px solid #ffd400' : '1px solid #444', background: active === category ? '#ffd400' : '#151515', color: active === category ? '#111' : '#fff', padding: '10px 14px', borderRadius: 999, fontWeight: 800, cursor: 'pointer' }}>{category}</button>)}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,260px),1fr))', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,260px),1fr))', alignItems: 'start', gap: 16 }}>
           {visible.map((service) => <button key={service.title} type="button" onClick={() => setSelectedService(service)} aria-label={`Otvori detalje: ${service.title}`} style={{ display: 'block', textAlign: 'left', padding: 0, overflow: 'hidden', cursor: 'pointer', background: '#151515', color: '#fff', border: '1px solid #303030', borderRadius: 18 }}>
-            <img src={service.image} alt={service.alt} loading="lazy" style={{ display: 'block', width: '100%', height: 280, objectFit: 'contain', background: '#202020' }} />
+            <img src={service.image} alt={service.alt} loading="lazy" style={{ display: 'block', width: '100%', height: 'auto' }} />
             <div style={{ padding: '18px 20px 20px' }}><div style={{ color: '#ffd400', fontWeight: 950, fontSize: 19 }}>{service.title}</div><p style={{ color: '#bdbdbd', lineHeight: 1.5, margin: '9px 0 14px' }}>{service.description}</p><span style={{ color: '#ffd400', fontWeight: 900 }}>Detalji i kontakt →</span></div>
           </button>)}
         </div>
@@ -128,7 +128,7 @@ export default function Home() {
             <button type="button" onClick={() => setSelectedService(null)} aria-label="Zatvori detalje" style={{ flexShrink: 0, width: 44, height: 44, border: '1px solid #555', borderRadius: 999, background: '#111', color: '#fff', fontSize: 28, cursor: 'pointer' }}>×</button>
           </div>
           <div style={{ padding: 22 }}>
-            {servicePhotos[selectedService.title] ? <ServiceGallery key={selectedService.title} title={selectedService.title} photos={servicePhotos[selectedService.title]} /> : <img src={selectedService.image} alt={selectedService.alt} style={{ display: 'block', width: '100%', height: 'clamp(320px, 55vh, 480px)', objectFit: 'contain', background: '#222', marginBottom: 20 }} />}
+            {servicePhotos[selectedService.title] ? <ServiceGallery key={selectedService.title} title={selectedService.title} photos={servicePhotos[selectedService.title]} /> : <img src={selectedService.image} alt={selectedService.alt} style={{ display: 'block', width: '100%', height: 'auto', marginBottom: 20 }} />}
             {selectedService.details ? <div style={{ color: '#ddd', lineHeight: 1.65, fontSize: 17, marginBottom: 20 }}>
               <h3 style={{ color: '#ffd400', fontSize: 21, margin: '0 0 16px' }}>{selectedService.details.heading}</h3>
               <ul style={{ paddingLeft: 22, margin: '0 0 16px' }}>{selectedService.details.items.map((item) => <li key={item}>{item}</li>)}</ul>
