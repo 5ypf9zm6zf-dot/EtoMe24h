@@ -17,7 +17,7 @@ export default function ServicePoster({ service }) {
     <div className={styles.brand}>EtoMe<span>24h</span></div>
     <div className={styles.slogan}>NEMA ČEKANJA. NEMA IZGOVORA.</div>
     {poster.photo ? <div className={styles.photo}><Image src={poster.photo} alt={poster.alt} fill sizes="(max-width: 599px) 100vw, 360px" /></div> : <div className={styles.web}><span>WWW.</span><span>REELS.</span><span>VIZUALI.</span></div>}
-    <div className={styles.copy}><strong>{poster.title}</strong><p>{poster.text}</p><small>{poster.items}</small>{poster.web && <b>{poster.web}</b>}</div>
+    <div className={styles.copy}><strong>{poster.title}</strong><p>{poster.text}</p><small>{poster.items}</small>{poster.web && <b>{' · '}{poster.web}</b>}</div>
     <div className={styles.footer}>SPLIT · DALMACIJA · DETALJI I KONTAKT →</div>
   </div>;
 }
