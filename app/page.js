@@ -100,12 +100,9 @@ export default function Home() {
         <div className={styles.heroVisual} aria-hidden="true">
           <Image src="/slike/etome-ducato-original.jpeg" alt="" fill priority unoptimized sizes="100vw" className={styles.heroPhoto} />
         </div>
-        <header className={styles.header} style={{ maxWidth: 1100, margin: '0 auto', padding: '28px 20px 18px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-          <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" style={{ color: '#07180c', background: '#25d366', textDecoration: 'none', padding: '10px 18px', borderRadius: 999, fontWeight: 950, whiteSpace: 'nowrap' }}>WhatsApp →</a>
-          <div className={styles.heroBrandRow}>
-            <div style={{ fontWeight: 950, fontSize: 28, letterSpacing: -1.5 }}>EtoMe<span style={{ color: '#ffd400' }}>24h</span></div>
-            <a href={`tel:${CONTACT.phone}`} style={{ color: '#0b0b0b', background: '#ffd400', textDecoration: 'none', padding: '11px 17px', borderRadius: 999, fontWeight: 900, whiteSpace: 'nowrap' }}>📞 {CONTACT.displayPhone}</a>
-          </div>
+        <header className={styles.header} style={{ maxWidth: 1100, margin: '0 auto', padding: '18px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+          <div style={{ fontWeight: 950, fontSize: 28, letterSpacing: -1.5 }}>EtoMe<span style={{ color: '#ffd400' }}>24h</span></div>
+          <a href={`tel:${CONTACT.phone}`} style={{ color: '#0b0b0b', background: '#ffd400', textDecoration: 'none', padding: '11px 17px', borderRadius: 999, fontWeight: 900, whiteSpace: 'nowrap' }}>📞 {CONTACT.displayPhone}</a>
         </header>
         <section className={styles.heroContent}>
           <div style={{ display: 'inline-block', padding: '7px 12px', border: '1px solid #ffd400', borderRadius: 999, color: '#ffd400', fontWeight: 800, marginBottom: 18 }}>SPLIT • DALMACIJA</div>
@@ -113,6 +110,7 @@ export default function Home() {
           <p className={styles.heroDescription}>Rušenja, šut i odvoz, čišćenje, dvorišta, Brod & wash, selidbe te MARKETING — Reels/video, društvene mreže, vizuali i izrada WWW stranica. Jedan poziv i krećemo.</p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 26 }}>
             <a href={`tel:${CONTACT.phone}`} style={{ background: '#ffd400', color: '#111', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 950 }}>POZOVI ETO.ME →</a>
+            <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" style={{ background: '#25d366', color: '#07180c', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 950 }}>WhatsApp →</a>
             <a href="https://etome.app/register" target="_blank" rel="noopener noreferrer" style={{ background: '#fff', color: '#111', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 900 }}>📱 ETO.ME APP →</a>
             <button type="button" onClick={() => setChatOpen(true)} style={{ background: '#202020', color: '#ffd400', border: '1px solid #ffd400', padding: '15px 22px', borderRadius: 12, fontWeight: 900, cursor: 'pointer' }}>🤖 PITAJ ETO.ME AI</button>
           </div>
