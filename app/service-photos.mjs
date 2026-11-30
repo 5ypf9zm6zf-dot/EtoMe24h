@@ -2,6 +2,13 @@
 // No stock, generated or external images. No unverified before/after claims.
 export const servicePhotos = {
   'Rušenja': [
+    { file: 'rusenje-2026-11-30-01.jpeg', caption: 'Rušenje — fotografija s terena 1' },
+    { file: 'rusenje-2026-11-30-02.jpeg', caption: 'Rušenje — fotografija s terena 2' },
+    { file: 'rusenje-2026-11-30-03.jpeg', caption: 'Rušenje — fotografija s terena 3' },
+    { file: 'rusenje-2026-11-30-04.jpeg', caption: 'Rušenje — fotografija s terena 4' },
+    { file: 'rusenje-2026-11-30-05.jpeg', caption: 'Rušenje — fotografija s terena 5' },
+    { file: 'rusenje-2026-11-30-06.jpeg', caption: 'Rušenje — fotografija s terena 6' },
+    { file: 'rusenje-2026-11-30-07.jpeg', caption: 'Rušenje — fotografija s terena 7' },
     { file: '02-ru-enje-pregradnih-zidova.jpg', caption: 'Rušenje pregradnih zidova' },
     { file: '04-temanje-zida.jpg', caption: 'Štemanje zida' },
     { file: 'rusenja-01.webp', caption: 'Rušenja — fotografija s terena 1' },
@@ -9,6 +16,13 @@ export const servicePhotos = {
     { file: 'rusenja-03.webp', caption: 'Rušenja — fotografija s terena 3' },
   ],
   'Šut & odvoz': [
+    { file: 'sut-prijevoz-2026-11-30-01.jpeg', caption: 'Šut i prijevoz — fotografija s terena 1' },
+    { file: 'sut-prijevoz-2026-11-30-02.jpeg', caption: 'Šut i prijevoz — fotografija s terena 2' },
+    { file: 'sut-prijevoz-2026-11-30-03.jpeg', caption: 'Šut i prijevoz — fotografija s terena 3' },
+    { file: 'sut-prijevoz-2026-11-30-04.jpeg', caption: 'Šut i prijevoz — fotografija s terena 4' },
+    { file: 'sut-prijevoz-2026-11-30-05.jpeg', caption: 'Šut i prijevoz — fotografija s terena 5' },
+    { file: 'sut-prijevoz-2026-11-30-06.jpeg', caption: 'Šut i prijevoz — fotografija s terena 6' },
+    { file: 'sut-prijevoz-2026-11-30-07.jpeg', caption: 'Šut i prijevoz — fotografija s terena 7' },
     { file: '01-odvoz-ute.jpg', caption: 'Odvoz šute' },
     { file: '03-tobogan-za-utu.jpg', caption: 'Tobogan za šutu' },
     { file: '05-priprema-za-odvoz.jpg', caption: 'Priprema za odvoz' },
@@ -34,7 +48,13 @@ export const servicePhotos = {
     { file: 'dvoriste-02.webp', caption: 'Uređenje okućnice — orezane grane' },
   ],
   'Selidbe': [
+    { file: 'selidbe-2026-11-30-01.jpeg', caption: 'Selidbe — fotografija s terena 1' },
+    { file: 'selidbe-2026-11-30-02.jpeg', caption: 'Selidbe — fotografija s terena 2' },
     { file: 'selidbe-01.webp', caption: 'Selidbe — fotografija s terena 1' },
     { file: 'selidbe-02.webp', caption: 'Selidbe — fotografija s terena 2' },
+  ],
+  'MARKETING': [
+    { file: 'marketing-2026-11-30-01.png', caption: 'Marketing — promotivni plakat 1' },
+    { file: 'marketing-2026-11-30-02.png', caption: 'Marketing — promotivni plakat 2' },
   ],
 };
