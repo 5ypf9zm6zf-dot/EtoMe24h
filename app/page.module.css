@@ -1,0 +1,11 @@
+.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 16px; }
+.card { display: flex; flex-direction: column; text-align: left; padding: 0; overflow: hidden; cursor: pointer; background: #151515; color: #fff; border: 1px solid #303030; border-radius: 18px; font: inherit; min-width: 0; }
+.card:hover { border-color: #ffd400; }
+.card:focus-visible { outline: 3px solid #ffd400; outline-offset: 3px; }
+.cardBody { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; }
+.cardBody h3 { color: #ffd400; font-weight: 950; font-size: 19px; margin: 0; }
+.cardBody p { color: #bdbdbd; line-height: 1.5; margin: 9px 0 14px; }
+.cardBody span { color: #ffd400; font-weight: 900; margin-top: auto; }
+@media (max-width: 899px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .services { grid-template-columns: minmax(0, 1fr); } .headline { letter-spacing: -2px !important; } .header { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: no-preference) { .serviceDialog { scroll-behavior: smooth; } }
