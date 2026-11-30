@@ -31,11 +31,3 @@
   .heroContent .headline { font-size: clamp(38px, 7.6vw, 68px) !important; letter-spacing: -2px !important; }
   .heroDescription { font-size: 18px; max-width: 650px; }
 }
-
-/* Header order: WhatsApp first, then brand and phone side by side. */
-.heroBrandRow { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
-@media (max-width: 599px) {
-  .heroBrandRow { gap: 10px; }
-  .heroBrandRow > div { font-size: 25px !important; }
-  .heroBrandRow > a { padding: 10px 12px !important; font-size: 14px; }
-}
