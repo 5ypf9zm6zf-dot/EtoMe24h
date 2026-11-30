@@ -1,0 +1,14 @@
+.poster { width: 100%; aspect-ratio: 3 / 4; position: relative; overflow: hidden; }
+.poster { background: radial-gradient(ellipse at top right, #514300 0, #15130b 30%, #090909 65%); display: flex; flex-direction: column; text-align: center; container-type: inline-size; }
+.brand { font-size: clamp(28px, 12cqw, 50px); font-weight: 950; font-style: italic; letter-spacing: -2px; padding-top: 6%; }
+.brand span { color: #ffd400; }
+.slogan { color: #ffd400; font-size: 3.3cqw; font-weight: 900; padding: 2% 0 4%; }
+.photo { position: relative; flex: 1; min-height: 0; background: #080808; }
+.photo img { object-fit: contain; }
+.web { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 3% 8%; color: #ffd400; font-size: 12cqw; font-weight: 950; line-height: 1.05; letter-spacing: -2px; }
+.copy { padding: 5% 5% 3%; }
+.copy strong { font-size: 8cqw; font-weight: 950; }
+.copy p { margin: 3% 0; color: #ffd400; font-size: 4.8cqw; font-weight: 800; }
+.copy small { display: block; font-size: 3.1cqw; line-height: 1.5; }
+.copy b { display: block; color: #ffd400; font-size: 5.5cqw; margin-top: 4%; }
+.footer { border-top: 1px solid #887200; padding: 4% 2%; color: #ffd400; font-size: 3cqw; font-weight: 800; }

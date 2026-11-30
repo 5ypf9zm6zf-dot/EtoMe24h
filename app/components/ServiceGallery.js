@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useRef, useState } from 'react';
 import styles from './ServiceGallery.module.css';
 
@@ -16,7 +17,6 @@ export default function ServiceGallery({ photos, title }) {
       event.preventDefault(); move(index + (event.key === 'ArrowRight' ? 1 : -1));
     }
   }}>
-    {photos.every((item) => item.stage) && <p style={{ color: '#ffd400', fontWeight: 800, lineHeight: 1.6, margin: '0 0 12px' }}>Podrum: PRIJE → TIJEKOM → POSLIJE</p>}
     <figure className={styles.figure}>
       <div className={styles.stage} onTouchStart={(event) => { touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }} onTouchEnd={(event) => {
         if (!touch.current) return;
@@ -25,7 +25,7 @@ export default function ServiceGallery({ photos, title }) {
         if (photos.length > 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) move(index + (dx < 0 ? 1 : -1));
         touch.current = null;
       }} onTouchCancel={() => { touch.current = null; }}>
-        {failed ? <p role="alert">Fotografija se nije učitala. <button type="button" onClick={() => setFailed(false)}>Pokušaj ponovno</button></p> : <img key={photo.file} src={`/poslovi/${photo.file}`} alt={photo.caption} onError={() => setFailed(true)} className={styles.photo} />}
+        {failed ? <p role="alert">Fotografija se nije učitala. <button type="button" onClick={() => setFailed(false)}>Pokušaj ponovno</button></p> : <Image fill sizes="(max-width: 620px) 90vw, 574px" key={photo.file} src={`/poslovi/${photo.file}`} alt={photo.caption} onError={() => setFailed(true)} className={styles.photo} />}
       </div>
       <figcaption className={styles.caption} aria-live="polite" aria-atomic="true">
         <span className={styles.count}>{index + 1} / {photos.length}</span>
@@ -40,7 +40,7 @@ export default function ServiceGallery({ photos, title }) {
       </div>
       <div className={styles.thumbnails} aria-label="Odaberi fotografiju">
         {photos.map((item, i) => <button type="button" key={item.file} onClick={() => move(i)} aria-label={`Fotografija ${i + 1}: ${item.caption}`} aria-pressed={i === index}>
-          <img src={`/poslovi/${item.file}`} alt="" width="80" height="64" />
+          <Image src={`/poslovi/${item.file}`} alt="" width={80} height={64} sizes="80px" loading="lazy" />
           {item.stage && <span>{item.stage}</span>}
         </button>)}
       </div>
