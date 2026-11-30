@@ -2,6 +2,10 @@ import Image from 'next/image';
 import styles from './ServicePoster.module.css';
 
 const revised = {
+  'Rušenja': { title: 'RUŠENJA', text: 'Rušenje i štemanje', photo: '/poslovi/02-ru-enje-pregradnih-zidova.jpg', alt: 'Stvarni EtoMe posao — rušenje pregradnih zidova', items: 'STANOVI · KUPAONICE · PREGRADNI ZIDOVI' },
+  'Šut & odvoz': { title: 'ŠUT & ODVOZ', text: 'Šuta van. Prostor slobodan.', photo: '/poslovi/03-tobogan-za-utu.jpg', alt: 'Stvarni EtoMe posao — tobogan za šutu', items: 'ŠUTA · OTPAD · ODVOZ' },
+  'Dvorište': { title: 'DVORIŠTE', text: 'Okućnica pod kontrolom.', photo: '/poslovi/dvoriste-01.webp', alt: 'Stvarni EtoMe posao — stablo uz kuću', items: 'KOŠNJA · KRČENJE · UREĐENJE OKUĆNICE' },
+  'Selidbe': { title: 'SELIDBE', text: 'Namještaj, stvari i prijevoz.', photo: '/poslovi/selidbe-02.webp', alt: 'EtoMe fotografija s terena — kombi za prijevoz', items: 'NAMJEŠTAJ · STVARI · KOMBI PRIJEVOZ' },
   'Brod & wash': { title: 'BROD & WASH', text: 'Pranje brodova', photo: '/poslovi/brod-wash-07.jpg', alt: 'Stvarni EtoMe posao — ručno pranje bokobrana broda', items: 'PALUBA · BOKOVI · BOKOBRANI' },
   'Čišćenje': { title: 'ČIŠĆENJE', text: 'Čist prostor. Bez filozofije.', photo: '/poslovi/10-tijekom-metenje-i-skupljanje.jpg', alt: 'Stvarni EtoMe posao — metenje poda podruma', items: 'STANOVI · PODRUMI · POSLOVNI PROSTORI' },
   'MARKETING': { title: 'MARKETING', text: 'Tvoj posao zaslužuje da se vidi!', items: 'REELS / VIDEO · DRUŠTVENE MREŽE · VIZUALI', web: 'IZRADA WWW STRANICA' },
@@ -9,7 +13,6 @@ const revised = {
 
 export default function ServicePoster({ service }) {
   const poster = revised[service.title];
-  if (!poster) return <div className={styles.original}><Image src={service.image} alt={service.alt} fill sizes="(max-width: 599px) 100vw, (max-width: 899px) 50vw, 360px" /></div>;
   return <div className={styles.poster}>
     <div className={styles.brand}>EtoMe<span>24h</span></div>
     <div className={styles.slogan}>NEMA ČEKANJA. NEMA IZGOVORA.</div>

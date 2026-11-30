@@ -36,6 +36,5 @@ export const servicePhotos = {
   'Selidbe': [
     { file: 'selidbe-01.webp', caption: 'Selidbe — fotografija s terena 1' },
     { file: 'selidbe-02.webp', caption: 'Selidbe — fotografija s terena 2' },
-    { file: 'selidbe-03.webp', caption: 'Selidbe — fotografija s terena 3' },
   ],
 };

@@ -1,5 +1,4 @@
-.original, .poster { width: 100%; aspect-ratio: 3 / 4; position: relative; overflow: hidden; }
-.original img { object-fit: contain; }
+.poster { width: 100%; aspect-ratio: 3 / 4; position: relative; overflow: hidden; }
 .poster { background: radial-gradient(ellipse at top right, #514300 0, #15130b 30%, #090909 65%); display: flex; flex-direction: column; text-align: center; container-type: inline-size; }
 .brand { font-size: clamp(28px, 12cqw, 50px); font-weight: 950; font-style: italic; letter-spacing: -2px; padding-top: 6%; }
 .brand span { color: #ffd400; }

@@ -14,17 +14,15 @@ const CONTACT = {
 };
 const categories = ['Sve', 'Rušenja', 'Šut & odvoz', 'Čišćenje', 'Dvorište', 'Brod & wash', 'Selidbe', 'MARKETING'];
 const services = [
-  { title: 'Rušenja', description: 'Stanovi, kupaonice, zidovi i štemanje.', image: '/plakati/rusenje-2026-11-30.webp', alt: 'Originalni EtoMe plakat: Rušenje' },
-  { title: 'Šut & odvoz', description: 'Odvoz šute i otpada – toboganom direkt u kombi.', image: '/plakati/sut-odvoz-2026-11-30.webp', alt: 'Originalni EtoMe plakat: Šut i odvoz' },
-  { title: 'Čišćenje', description: 'Čišćenje stanova, podruma i poslovnih prostora.', image: '/plakati/ciscenje-2026-11-30.webp', alt: 'Originalni EtoMe plakat: Čišćenje' },
-  { title: 'Dvorište', description: 'Košnja, krčenje, okućnice, maslinici i dvorišta.', image: '/plakati/dvoriste-2026-11-30.webp', alt: 'Originalni EtoMe plakat: Dvorište' },
-  { title: 'Brod & wash', description: 'Pranje brodova, palube, bokova i bokobrana.', image: '/plakati/pranje-2026-11-30.webp', alt: 'Originalni EtoMe plakat: Pranje broda, kamena i bazena' },
-  { title: 'Selidbe', description: 'Namještaj, stvari i odvoz bez filozofije.', image: '/plakati/selidbe-2026-11-30.webp', alt: 'Originalni EtoMe plakat: Selidbe' },
+  { title: 'Rušenja', description: 'Stanovi, kupaonice, zidovi i štemanje.' },
+  { title: 'Šut & odvoz', description: 'Odvoz šute i otpada – toboganom direkt u kombi.' },
+  { title: 'Čišćenje', description: 'Čišćenje stanova, podruma i poslovnih prostora.' },
+  { title: 'Dvorište', description: 'Košnja, krčenje, okućnice, maslinici i dvorišta.' },
+  { title: 'Brod & wash', description: 'Pranje brodova, palube, bokova i bokobrana.' },
+  { title: 'Selidbe', description: 'Namještaj, stvari i odvoz bez filozofije.' },
   {
     title: 'MARKETING',
     description: 'Reels/video, društvene mreže, vizuali i WWW stranice.',
-    image: '/plakati/marketing-2026-11-30.webp',
-    alt: 'EtoMe24h – Marketing: WWW, Reels, društvene mreže, plakati i digitalna promocija',
     details: {
       heading: 'MARKETING – Tvoj posao zaslužuje da se vidi!',
       items: [
@@ -139,7 +137,7 @@ export default function Home() {
               <ul style={{ paddingLeft: 22, margin: '0 0 16px' }}>{selectedService.details.items.map((item) => <li key={item}>{item}</li>)}</ul>
               <p>{selectedService.details.description}</p>
               <p style={{ color: '#ffd400', fontWeight: 900, marginBottom: 0 }}>{selectedService.details.cta}</p>
-            </div> : <p style={{ color: '#ddd', lineHeight: 1.65, fontSize: 17, margin: '0 0 20px' }}>{selectedService.description} Svaki posao procjenjujemo pojedinačno. Pošalji nam upit i dogovorit ćemo detalje.</p>}
+            </div> : <p style={{ color: '#ddd', lineHeight: 1.65, fontSize: 17, margin: '0 0 20px' }}>Svaki posao procjenjujemo pojedinačno. Pošalji nam upit i dogovorit ćemo detalje.</p>}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 10 }}><a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" style={{ ...actionStyle, background: '#25d366', color: '#07180c' }}>WhatsApp</a><a href={`mailto:${CONTACT.email}`} style={{ ...actionStyle, background: '#ffd400', color: '#111' }}>E-mail</a><a href={`tel:${CONTACT.phone}`} style={{ ...actionStyle, background: '#fff', color: '#111' }}>Poziv · {CONTACT.displayPhone}</a>{selectedService.title === 'MARKETING' && <>
               <a href="https://www.instagram.com/etome024/" target="_blank" rel="noopener noreferrer" style={{ ...actionStyle, background: '#ffd400', color: '#111' }}>Instagram · @etome024</a>
               <a href="https://www.tiktok.com/@etome.24h" target="_blank" rel="noopener noreferrer" style={{ ...actionStyle, background: '#ffd400', color: '#111' }}>TikTok · @etome.24h</a>
