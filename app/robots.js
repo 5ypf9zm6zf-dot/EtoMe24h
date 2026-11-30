@@ -1,11 +1,11 @@
-export default function robots() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://etome24h.vercel.app';
+import { SITE_URL } from './site.mjs';
 
+export default function robots() {
   return {
     rules: {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: new URL('sitemap.xml', SITE_URL).href,
   };
 }
