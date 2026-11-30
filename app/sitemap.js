@@ -1,4 +1,4 @@
-const SITE_URL = 'https://www.etome24.hr';
+import { SITE_URL } from './site.mjs';
 
 export default function sitemap() {
   return [

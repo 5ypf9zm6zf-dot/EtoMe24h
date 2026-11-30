@@ -1,12 +1,17 @@
+import { SITE_URL } from './site.mjs';
+
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://etome24.hr'),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: SITE_URL },
   title: 'EtoMe24h | Tu smo kad treba',
-  description: 'EtoMe24h – rušenja, šut, čišćenje, dvorišta, brodovi, pranje i selidbe u Splitu i Dalmaciji.',
+  description: 'EtoMe24h – rušenja, šut i odvoz, čišćenje, dvorišta, Brod & wash, selidbe i Marketing u Splitu i Dalmaciji.',
   openGraph: {
     title: 'EtoMe24h | Tu smo kad treba',
-    description: 'EtoMe24h – usluge u Splitu i Dalmaciji.',
+    description: 'EtoMe24h – rušenja, šut i odvoz, čišćenje, dvorišta, Brod & wash, selidbe i Marketing u Splitu i Dalmaciji.',
     type: 'website',
-    url: 'https://etome24.hr',
+    url: SITE_URL,
+    locale: 'hr_HR',
+    siteName: 'EtoMe24h',
   },
 };
 
