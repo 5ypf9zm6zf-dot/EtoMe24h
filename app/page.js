@@ -108,10 +108,15 @@ export default function Home() {
           <div style={{ display: 'inline-block', padding: '7px 12px', border: '1px solid #ffd400', borderRadius: 999, color: '#ffd400', fontWeight: 800, marginBottom: 18 }}>SPLIT • DALMACIJA</div>
           <h1 className={styles.headline} style={{ fontSize: 'clamp(38px, 7.6vw, 86px)', lineHeight: .92, letterSpacing: -4, margin: 0, maxWidth: 900 }}>NEMA ČEKANJA.<br /><span style={{ color: '#ffd400' }}>NEMA IZGOVORA.</span></h1>
           <p className={styles.heroDescription}>Rušenja, šut i odvoz, čišćenje, dvorišta, Brod & wash, selidbe te MARKETING — Reels/video, društvene mreže, vizuali i izrada WWW stranica. Jedan poziv i krećemo.</p>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 26 }}>
-            <a href={`tel:${CONTACT.phone}`} style={{ background: '#ffd400', color: '#111', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 950 }}>POZOVI ETO.ME →</a>
-            <a href="https://etome.app/register" target="_blank" rel="noopener noreferrer" style={{ background: '#fff', color: '#111', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 900 }}>📱 ETO.ME APP →</a>
-            <button type="button" onClick={() => setChatOpen(true)} style={{ background: '#202020', color: '#ffd400', border: '1px solid #ffd400', padding: '15px 22px', borderRadius: 12, fontWeight: 900, cursor: 'pointer' }}>🤖 PITAJ ETO.ME AI</button>
+          <div className={styles.heroActions}>
+            <div className={styles.primaryActions}>
+              <a href={`tel:${CONTACT.phone}`} style={{ background: '#ffd400', color: '#111', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 950 }}>POZOVI ETO.ME →</a>
+              <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" style={{ background: '#25d366', color: '#07180c', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 950 }}>WHATSAPP →</a>
+            </div>
+            <div className={styles.secondaryActions}>
+              <a href="https://etome.app/register" target="_blank" rel="noopener noreferrer" style={{ background: '#fff', color: '#111', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 900 }}>📱 ETO.ME APP →</a>
+              <button type="button" onClick={() => setChatOpen(true)} style={{ background: '#202020', color: '#ffd400', border: '1px solid #ffd400', padding: '15px 22px', borderRadius: 12, fontWeight: 900, cursor: 'pointer' }}>🤖 PITAJ ETO.ME AI</button>
+            </div>
           </div>
         </section>
       </div>
