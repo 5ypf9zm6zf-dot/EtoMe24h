@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import ServicePoster from './components/ServicePoster';
 import styles from './page.module.css';
@@ -95,20 +96,25 @@ export default function Home() {
 
   return (
     <main style={{ minHeight: '100vh', background: '#0b0b0b', color: '#fff' }}>
-      <header className={styles.header} style={{ maxWidth: 1100, margin: '0 auto', padding: '18px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-        <div style={{ fontWeight: 950, fontSize: 28, letterSpacing: -1.5 }}>EtoMe<span style={{ color: '#ffd400' }}>24h</span></div>
-        <a href={`tel:${CONTACT.phone}`} style={{ color: '#0b0b0b', background: '#ffd400', textDecoration: 'none', padding: '11px 17px', borderRadius: 999, fontWeight: 900, whiteSpace: 'nowrap' }}>📞 {CONTACT.displayPhone}</a>
-      </header>
-      <section style={{ maxWidth: 1100, margin: '0 auto', padding: '72px 20px 42px' }}>
-        <div style={{ display: 'inline-block', padding: '7px 12px', border: '1px solid #ffd400', borderRadius: 999, color: '#ffd400', fontWeight: 800, marginBottom: 18 }}>SPLIT • DALMACIJA</div>
-        <h1 className={styles.headline} style={{ fontSize: 'clamp(38px, 7.6vw, 86px)', lineHeight: .92, letterSpacing: -4, margin: 0, maxWidth: 900 }}>NEMA ČEKANJA.<br /><span style={{ color: '#ffd400' }}>NEMA IZGOVORA.</span></h1>
-        <p style={{ fontSize: 21, color: '#c9c9c9', maxWidth: 650, lineHeight: 1.5 }}>Rušenja, šut i odvoz, čišćenje, dvorišta, Brod & wash, selidbe te MARKETING — Reels/video, društvene mreže, vizuali i izrada WWW stranica. Jedan poziv i krećemo.</p>
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 26 }}>
-          <a href={`tel:${CONTACT.phone}`} style={{ background: '#ffd400', color: '#111', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 950 }}>POZOVI ETO.ME →</a>
-          <a href="https://etome.app/register" target="_blank" rel="noopener noreferrer" style={{ background: '#fff', color: '#111', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 900 }}>📱 ETO.ME APP →</a>
-          <button type="button" onClick={() => setChatOpen(true)} style={{ background: '#202020', color: '#ffd400', border: '1px solid #ffd400', padding: '15px 22px', borderRadius: 12, fontWeight: 900, cursor: 'pointer' }}>🤖 PITAJ ETO.ME AI</button>
+      <div className={styles.hero}>
+        <div className={styles.heroVisual} aria-hidden="true">
+          <Image src="/slike/etome-ducato-original.jpeg" alt="" fill priority unoptimized sizes="100vw" className={styles.heroPhoto} />
         </div>
-      </section>
+        <header className={styles.header} style={{ maxWidth: 1100, margin: '0 auto', padding: '18px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+          <div style={{ fontWeight: 950, fontSize: 28, letterSpacing: -1.5 }}>EtoMe<span style={{ color: '#ffd400' }}>24h</span></div>
+          <a href={`tel:${CONTACT.phone}`} style={{ color: '#0b0b0b', background: '#ffd400', textDecoration: 'none', padding: '11px 17px', borderRadius: 999, fontWeight: 900, whiteSpace: 'nowrap' }}>📞 {CONTACT.displayPhone}</a>
+        </header>
+        <section className={styles.heroContent}>
+          <div style={{ display: 'inline-block', padding: '7px 12px', border: '1px solid #ffd400', borderRadius: 999, color: '#ffd400', fontWeight: 800, marginBottom: 18 }}>SPLIT • DALMACIJA</div>
+          <h1 className={styles.headline} style={{ fontSize: 'clamp(38px, 7.6vw, 86px)', lineHeight: .92, letterSpacing: -4, margin: 0, maxWidth: 900 }}>NEMA ČEKANJA.<br /><span style={{ color: '#ffd400' }}>NEMA IZGOVORA.</span></h1>
+          <p className={styles.heroDescription}>Rušenja, šut i odvoz, čišćenje, dvorišta, Brod & wash, selidbe te MARKETING — Reels/video, društvene mreže, vizuali i izrada WWW stranica. Jedan poziv i krećemo.</p>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 26 }}>
+            <a href={`tel:${CONTACT.phone}`} style={{ background: '#ffd400', color: '#111', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 950 }}>POZOVI ETO.ME →</a>
+            <a href="https://etome.app/register" target="_blank" rel="noopener noreferrer" style={{ background: '#fff', color: '#111', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 900 }}>📱 ETO.ME APP →</a>
+            <button type="button" onClick={() => setChatOpen(true)} style={{ background: '#202020', color: '#ffd400', border: '1px solid #ffd400', padding: '15px 22px', borderRadius: 12, fontWeight: 900, cursor: 'pointer' }}>🤖 PITAJ ETO.ME AI</button>
+          </div>
+        </section>
+      </div>
       <section style={{ maxWidth: 1100, margin: '0 auto', padding: '15px 20px 70px' }}>
         <h2 style={{ fontSize: 30, margin: '0 0 18px', letterSpacing: -1 }}>Što triba napravit?</h2>
         <nav aria-label="Filtriraj usluge" style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 18 }}>

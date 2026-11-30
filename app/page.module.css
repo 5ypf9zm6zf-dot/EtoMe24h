@@ -9,3 +9,25 @@
 @media (max-width: 899px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 599px) { .services { grid-template-columns: minmax(0, 1fr); } .headline { letter-spacing: -2px !important; } .header { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: no-preference) { .serviceDialog { scroll-behavior: smooth; } }
+
+/* The original portrait stays untouched; only its placement changes by viewport. */
+.hero { position: relative; isolation: isolate; min-height: max(760px, 70vw); display: flex; flex-direction: column; }
+.heroVisual { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.heroPhoto { object-fit: cover; object-position: 70% 68%; }
+.heroVisual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.68) 34%, rgba(0,0,0,.12) 72%), linear-gradient(0deg, #0b0b0b, transparent 12%); }
+.hero .header { box-sizing: border-box; width: 100%; text-shadow: 0 2px 10px #000; }
+.hero .header a { text-shadow: none; }
+.heroContent { box-sizing: border-box; width: 100%; max-width: 1140px; margin: auto; padding: 64px 20px 90px; text-shadow: 0 2px 16px rgba(0,0,0,.6); }
+.heroContent .headline { font-size: clamp(38px, 5.1vw, 74px) !important; letter-spacing: -3px !important; }
+.heroDescription { font-size: 21px; color: #eee; max-width: 500px; line-height: 1.5; }
+.heroContent a, .heroContent button { text-shadow: none; }
+@media (max-width: 899px) {
+  .hero { min-height: 0; }
+  /* Full-width, uncropped 1200 x 1600 original: keep dog and door note above text. */
+  .heroVisual { bottom: auto; height: calc(100vw * 4 / 3); }
+  .heroPhoto { object-fit: contain; object-position: center top; }
+  .heroVisual::after { background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.10) 18%, rgba(0,0,0,.10) 80%, #0b0b0b); }
+  .heroContent { margin: 0; padding: max(0px, calc(100vw * 4 / 3 - 78px)) 20px 42px; }
+  .heroContent .headline { font-size: clamp(38px, 7.6vw, 68px) !important; letter-spacing: -2px !important; }
+  .heroDescription { font-size: 18px; max-width: 650px; }
+}
