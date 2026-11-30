@@ -31,3 +31,9 @@
   .heroContent .headline { font-size: clamp(38px, 7.6vw, 68px) !important; letter-spacing: -2px !important; }
   .heroDescription { font-size: 18px; max-width: 650px; }
 }
+
+.heroActions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+@media (max-width: 599px) {
+  .heroActions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .heroActions a, .heroActions button { display: flex; align-items: center; justify-content: center; min-width: 0; padding: 15px 8px !important; font-size: 13px; text-align: center; }
+}
