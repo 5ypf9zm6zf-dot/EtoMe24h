@@ -6,7 +6,7 @@ const revised = {
   'Šut & odvoz': { title: 'ŠUT & ODVOZ', text: 'Šuta van. Prostor slobodan.', photo: '/poslovi/03-tobogan-za-utu.jpg', alt: 'Stvarni EtoMe posao — tobogan za šutu', items: 'ŠUTA · OTPAD · ODVOZ' },
   'Dvorište': { title: 'DVORIŠTE', text: 'Okućnica pod kontrolom.', photo: '/poslovi/dvoriste-01.webp', alt: 'Stvarni EtoMe posao — stablo uz kuću', items: 'KOŠNJA · KRČENJE · UREĐENJE OKUĆNICE' },
   'Selidbe': { title: 'SELIDBE', text: 'Namještaj, stvari i prijevoz.', photo: '/poslovi/selidbe-02.webp', alt: 'EtoMe fotografija s terena — kombi za prijevoz', items: 'NAMJEŠTAJ · STVARI · KOMBI PRIJEVOZ' },
-  'Brod & wash': { title: 'BROD & WASH', text: 'Pranje brodova', photo: '/poslovi/brod-wash-07.jpg', alt: 'Stvarni EtoMe posao — ručno pranje bokobrana broda', items: 'PALUBA · BOKOVI · BOKOBRANI' },
+  'Pranje i čišćenje': { title: 'PRANJE I ČIŠĆENJE', text: 'Pranje i uređivanje', photo: '/poslovi/brod-wash-07.jpg', alt: 'Stvarni EtoMe posao — ručno pranje bokobrana broda', items: 'Od palube do kamenog dvora – EtoMe rješava!' },
   'Čišćenje': { title: 'ČIŠĆENJE', text: 'Čist prostor. Bez filozofije.', photo: '/poslovi/10-tijekom-metenje-i-skupljanje.jpg', alt: 'Stvarni EtoMe posao — metenje poda podruma', items: 'STANOVI · PODRUMI · POSLOVNI PROSTORI' },
   'MARKETING': { title: 'MARKETING', text: 'Tvoj posao zaslužuje da se vidi!', items: 'REELS / VIDEO · DRUŠTVENE MREŽE', web: 'VIZUALI · IZRADA WWW STRANICA' },
 };

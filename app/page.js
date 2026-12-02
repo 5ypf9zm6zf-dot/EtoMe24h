@@ -13,13 +13,13 @@ const CONTACT = {
   email: 'etome.24h@gmail.com',
   whatsapp: 'https://wa.me/385981947591',
 };
-const categories = ['Sve', 'Rušenja', 'Šut & odvoz', 'Čišćenje', 'Dvorište', 'Brod & wash', 'Selidbe', 'MARKETING'];
+const categories = ['Sve', 'Rušenja', 'Šut & odvoz', 'Čišćenje', 'Dvorište', 'Pranje i čišćenje', 'Selidbe', 'MARKETING'];
 const services = [
   { title: 'Rušenja', description: 'Stanovi, kupaonice, zidovi i štemanje.' },
   { title: 'Šut & odvoz', description: 'Odvoz šute i otpada – toboganom direkt u kombi.' },
   { title: 'Čišćenje', description: 'Čišćenje stanova, podruma i poslovnih prostora.' },
   { title: 'Dvorište', description: 'Košnja, krčenje, okućnice, maslinici i dvorišta.' },
-  { title: 'Brod & wash', description: 'Pranje brodova, palube, bokova i bokobrana.' },
+  { title: 'Pranje i čišćenje', description: 'Pranje brodova, terasa, kamenih površina, okućnica, dvorišta i drugih vanjskih prostora. Uklanjanje nečistoća, pranje i uređivanje – sve što treba da prostor ponovno zablista.', additionalText: 'Od palube do kamenog dvora – EtoMe rješava!' },
   { title: 'Selidbe', description: 'Namještaj, stvari i odvoz bez filozofije.' },
   {
     title: 'MARKETING',
@@ -124,7 +124,7 @@ export default function Home() {
         <div className={styles.services}>
           {visible.map((service) => <button className={styles.card} key={service.title} type="button" onClick={() => setSelectedService(service)} aria-label={`Otvori detalje: ${service.title}`}>
             <ServicePoster service={service} />
-            <div className={styles.cardBody}><h3>{service.title}</h3><p>{service.description}</p><span>Detalji i kontakt →</span></div>
+            <div className={styles.cardBody}><h3>{service.title}</h3><p>{service.description}</p>{service.additionalText && <p>{service.additionalText}</p>}<span>Detalji i kontakt →</span></div>
           </button>)}
         </div>
       </section>
@@ -138,6 +138,7 @@ export default function Home() {
           </div>
           <div style={{ padding: 22 }}>
             <p style={{ color: '#ddd', lineHeight: 1.6, margin: '0 0 18px' }}>{selectedService.description}</p>
+            {selectedService.additionalText && <p style={{ color: '#ddd', lineHeight: 1.6 }}>{selectedService.additionalText}</p>}
             {servicePhotos[selectedService.title] ? <ServiceGallery key={selectedService.title} title={selectedService.title} photos={servicePhotos[selectedService.title]} /> : <p style={{ color: '#bbb', lineHeight: 1.6 }}>Za Marketing još nema objavljene galerije radova.</p>}
             {selectedService.details ? <div style={{ color: '#ddd', lineHeight: 1.65, fontSize: 17, marginBottom: 20 }}>
               <h3 style={{ color: '#ffd400', fontSize: 21, margin: '0 0 16px' }}>{selectedService.details.heading}</h3>
