@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import ServicePoster from './components/ServicePoster';
+import InquiryForm from './components/InquiryForm';
 import styles from './page.module.css';
 import ServiceGallery from './components/ServiceGallery';
 import { servicePhotos } from './service-photos.mjs';
@@ -13,13 +13,31 @@ const CONTACT = {
   email: 'etome.24h@gmail.com',
   whatsapp: 'https://wa.me/385981947591',
 };
-const categories = ['Sve', 'Rušenja', 'Šut & odvoz', 'Čišćenje', 'Dvorište', 'Brod & wash', 'Selidbe', 'MARKETING'];
+const cardPhotos = {
+  'Rušenja': ['rusenje-2026-11-30-03.jpeg', 'Rad na zidu — originalna fotografija EtoMe'],
+  'Šut & odvoz': ['03-tobogan-za-utu.jpg', 'Tobogan za šutu uz zgradu'],
+  'Čišćenje': ['10-tijekom-metenje-i-skupljanje.jpg', 'Metenje i skupljanje otpada u podrumu'],
+  'Dvorište': ['dvoriste-01.webp', 'Okućnica i stablo uz kuću'],
+  'Pranje i čišćenje': ['brod-wash-07.jpg', 'Ručno pranje bokobrana broda'],
+  'Selidbe': ['selidbe-2026-11-30-01.jpeg', 'Originalni EtoMe kombi za prijevoz'],
+};
+const cardNames = { 'Šut & odvoz': 'Šut i odvoz', 'Pranje i čišćenje': 'Brod & Wash', MARKETING: 'Marketing' };
+const cardCopy = ['Rušenje i štemanje.', 'Šuta van. Bez brige.', 'Do zadnjeg kuta.', 'Uredimo prostor.', 'Od palube do obale.', 'Pomažemo u svemu.', 'Tvoj posao, vidljiviji.'];
+const cardIcons = [
+  'M3 11 12 3l9 8M5 10v11h14V10M9 21v-7h6v7',
+  'M2 5h12v12H2zM14 10h5l3 4v3h-8M5 17v3m13-3v3',
+  'm15 3-4 12M7 15h8l4 6H3zM10 6h3',
+  'M4 21V9m8 12V9m8 12V9M2 12h20M2 18h20M4 9l2-5 2 5m2 0 2-5 2 5m2 0 2-5 2 5',
+  'M3 15h18l-4 5H7zM12 3v12M12 4l7 8h-7M2 22h20',
+  'm3 7 9-4 9 4v13l-9 3-9-3zM3 7l9 4 9-4M12 11v12M7 5l10 4',
+  'M3 8h4l11-5v18L7 16H3zM7 16l2 6h4l-2-4M21 8v8',
+];
 const services = [
   { title: 'Rušenja', description: 'Stanovi, kupaonice, zidovi i štemanje.' },
   { title: 'Šut & odvoz', description: 'Odvoz šute i otpada – toboganom direkt u kombi.' },
   { title: 'Čišćenje', description: 'Čišćenje stanova, podruma i poslovnih prostora.' },
   { title: 'Dvorište', description: 'Košnja, krčenje, okućnice, maslinici i dvorišta.' },
-  { title: 'Brod & wash', description: 'Pranje brodova, palube, bokova i bokobrana.' },
+  { title: 'Pranje i čišćenje', description: 'Pranje brodova, terasa, kamenih površina, okućnica, dvorišta i drugih vanjskih prostora. Uklanjanje nečistoća, pranje i uređivanje – sve što treba da prostor ponovno zablista.', additionalText: 'Od broda do podruma i dvora – EtoMe rješava!' },
   { title: 'Selidbe', description: 'Namještaj, stvari i odvoz bez filozofije.' },
   {
     title: 'MARKETING',
@@ -44,7 +62,6 @@ const actionStyle = { display: 'flex', alignItems: 'center', justifyContent: 'ce
 
 export default function Home() {
   const serviceDialog = useRef(null);
-  const [active, setActive] = useState('Sve');
   const [selectedService, setSelectedService] = useState(null);
   const [chatOpen, setChatOpen] = useState(false);
   const [messages, setMessages] = useState([{ role: 'assistant', content: 'Bok! 👋 Ja sam EtoMe AI. Reci što ti treba i složit ćemo rješenje.' }]);
@@ -92,43 +109,44 @@ export default function Home() {
     } finally { setLoading(false); }
   }
 
-  const visible = active === 'Sve' ? services : services.filter((service) => service.title === active);
 
   return (
-    <main style={{ minHeight: '100vh', background: '#0b0b0b', color: '#fff' }}>
-      <div className={styles.hero}>
-        <div className={styles.heroVisual} aria-hidden="true">
-          <Image src="/slike/etome-ducato-original.jpeg" alt="" fill priority unoptimized sizes="100vw" className={styles.heroPhoto} />
-        </div>
-        <header className={styles.header} style={{ maxWidth: 1100, margin: '0 auto', padding: '18px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-          <div style={{ fontWeight: 950, fontSize: 28, letterSpacing: -1.5 }}>EtoMe<span style={{ color: '#ffd400' }}>24h</span></div>
-          <a href={`tel:${CONTACT.phone}`} style={{ color: '#0b0b0b', background: '#ffd400', textDecoration: 'none', padding: '11px 17px', borderRadius: 999, fontWeight: 900, whiteSpace: 'nowrap' }}>📞 {CONTACT.displayPhone}</a>
-        </header>
-        <section className={styles.heroContent}>
-          <div style={{ display: 'inline-block', padding: '7px 12px', border: '1px solid #ffd400', borderRadius: 999, color: '#ffd400', fontWeight: 800, marginBottom: 18 }}>SPLIT • DALMACIJA</div>
-          <h1 className={styles.headline} style={{ fontSize: 'clamp(38px, 7.6vw, 86px)', lineHeight: .92, letterSpacing: -4, margin: 0, maxWidth: 900 }}>NEMA ČEKANJA.<br /><span style={{ color: '#ffd400' }}>NEMA IZGOVORA.</span></h1>
-          <p className={styles.heroDescription}>Rušenja, šut i odvoz, čišćenje, dvorišta, Brod & wash, selidbe te MARKETING — Reels/video, društvene mreže, vizuali i izrada WWW stranica. Jedan poziv i krećemo.</p>
-          <div className={styles.heroActions}>
-            <a href={`tel:${CONTACT.phone}`} style={{ background: '#ffd400', color: '#111', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 950 }}>POZOVI ETO.ME →</a>
-            <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" style={{ background: '#25d366', color: '#07180c', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 950 }}>WhatsApp →</a>
-            <a href="https://etome.app/register" target="_blank" rel="noopener noreferrer" style={{ background: '#fff', color: '#111', textDecoration: 'none', padding: '15px 22px', borderRadius: 12, fontWeight: 900 }}>📱 ETO.ME APP →</a>
-            <button type="button" onClick={() => setChatOpen(true)} style={{ background: '#202020', color: '#ffd400', border: '1px solid #ffd400', padding: '15px 22px', borderRadius: 12, fontWeight: 900, cursor: 'pointer' }}>🤖 PITAJ ETO.ME AI</button>
-          </div>
-        </section>
-      </div>
-      <section style={{ maxWidth: 1100, margin: '0 auto', padding: '15px 20px 70px' }}>
-        <h2 style={{ fontSize: 30, margin: '0 0 18px', letterSpacing: -1 }}>Što triba napravit?</h2>
-        <nav aria-label="Filtriraj usluge" style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 18 }}>
-          {categories.map((category) => <button key={category} type="button" aria-pressed={active === category} onClick={() => setActive(category)} style={{ whiteSpace: 'nowrap', border: active === category ? '2px solid #ffd400' : '1px solid #444', background: active === category ? '#ffd400' : '#151515', color: active === category ? '#111' : '#fff', padding: '10px 14px', borderRadius: 999, fontWeight: 800, cursor: 'pointer' }}>{category}</button>)}
+    <main className={styles.page} id="pocetna">
+      <header className={styles.header}>
+        <a className={styles.wordmark} href="#pocetna" aria-label="EtoMe24h — Početna">EtoMe<span>24h</span></a>
+        <nav aria-label="Glavni izbornik">
+          <a href="#pocetna">Početna</a><a href="#usluge">Usluge</a><a href="#marketing">Marketing</a><a href="#o-nama">O nama</a><a href="#kontakt">Kontakt</a>
         </nav>
+      </header>
+      <section className={styles.hero} aria-labelledby="hero-title">
+        <div className={styles.heroContent}>
+          <p className={styles.eyebrow}>NEMA ČEKANJA. NEMA IZGOVORA.</p>
+          <div className={styles.heroBrand} aria-hidden="true">EtoMe<span>24h</span></div>
+          <h1 id="hero-title">Od broda do podruma<br />i dvora – <em>EtoMe rješava!</em></h1>
+          <p className={styles.location}>→ Split • Dalmacija • Šire.</p>
+          <div className={styles.heroActions}><a className={styles.yellowButton} href="#upit">Što triba napravit? →</a><a className={styles.outlineButton} href={`tel:${CONTACT.phone}`}>☎ {CONTACT.displayPhone}</a></div>
+        </div>
+        <figure className={styles.heroVisual}>
+          <Image src="/slike/etome-ducato-original.jpeg" alt="Originalni EtoMe Ducato na terenu" width={1200} height={1600} priority sizes="(max-width: 700px) 100vw, 45vw" className={styles.heroPhoto} />
+          <figcaption>NAŠ KOMBI. NAŠ TEREN. TVOJ POZIV.</figcaption>
+        </figure>
+      </section>
+      <section className={styles.serviceSection} id="usluge" aria-labelledby="services-title">
+        <div className={styles.sectionLabel}><h2 id="services-title">Jedan broj. Sedam rješenja.</h2><span>Odaberi uslugu i pogledaj stvarne radove ↓</span></div>
         <div className={styles.services}>
-          {visible.map((service) => <button className={styles.card} key={service.title} type="button" onClick={() => setSelectedService(service)} aria-label={`Otvori detalje: ${service.title}`}>
-            <ServicePoster service={service} />
-            <div className={styles.cardBody}><h3>{service.title}</h3><p>{service.description}</p><span>Detalji i kontakt →</span></div>
+          {services.map((service, index) => <button id={service.title === 'MARKETING' ? 'marketing' : undefined} className={`${styles.card} ${service.title === 'MARKETING' ? styles.marketingCard : ''}`} key={service.title} type="button" onClick={() => setSelectedService(service)} aria-label={`Otvori detalje: ${cardNames[service.title] || service.title}`}>
+            {cardPhotos[service.title] ? <div className={styles.cardPhoto}><Image src={`/poslovi/${cardPhotos[service.title][0]}`} alt={cardPhotos[service.title][1]} fill sizes="(max-width: 700px) 50vw, (max-width: 1000px) 25vw, 15vw" /></div> : <div className={styles.marketingVisual} aria-hidden="true"><small>DIGITALNI DIO EKIPE</small><b>REELS.<br />VIZUALI.<br />WWW.</b><span>→</span></div>}
+            <div className={styles.cardBody}><span className={styles.cardIcon} aria-hidden="true"><svg viewBox="0 0 24 26" width="27" height="29" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d={cardIcons[index]} /></svg></span><h3>{cardNames[service.title] || service.title}</h3><p>{cardCopy[index]}</p>{service.title === 'MARKETING' && <small>Reels i kratki video · Društvene mreže · Vizuali · Izrada WWW stranica</small>}<span className={styles.cardLink}>Pogledaj više →</span></div>
           </button>)}
         </div>
       </section>
-      <footer style={{ borderTop: '1px solid #292929', padding: '24px 20px 40px', color: '#aaa', textAlign: 'center' }}>EtoMe24h · Split • Dalmacija · <a href={`tel:${CONTACT.phone}`} style={{ color: '#ffd400' }}>{CONTACT.displayPhone}</a></footer>
+      <section className={styles.bottomGrid} aria-label="Upit, područje rada i kontakt">
+        <div className={styles.panel} id="upit"><p className={styles.eyebrow}>RECI ŠTO TREBA</p><h2>Što triba napravit?</h2><p className={styles.muted}>Pošalji nam upit. Dogovorit ćemo detalje.</p><InquiryForm services={services.map(service => cardNames[service.title] || service.title)} contact={CONTACT} /></div>
+        <div className={`${styles.panel} ${styles.areaPanel}`} id="o-nama"><p className={styles.eyebrow}>PODRUČJE RADA</p><h2>Područje rada.<br /><em>Dalmacija i šire.</em></h2><ul className={styles.areaList}><li>Split</li><li>Dalmacija</li><li>Šire.</li></ul><p>Radimo na području Dalmacije, a po dogovoru i šire.</p><div className={styles.spaceNote}>Ako se isplati,<br />dolazimo i do svemira! 🚀</div><p className={styles.muted}>Putni troškovi i uvjeti za udaljene lokacije dogovaraju se unaprijed.</p></div>
+        <div className={`${styles.panel} ${styles.contactPanel}`} id="kontakt"><p className={styles.eyebrow}>JEDAN POZIV I KREĆEMO</p><h2>POZOVI ETO.ME</h2><a className={styles.phone} href={`tel:${CONTACT.phone}`}>{CONTACT.displayPhone}</a><a className={styles.whatsappButton} href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp →</a><a className={styles.yellowButton} href="https://etome.app/register" target="_blank" rel="noopener noreferrer">ETO.ME APP →</a><a className={styles.outlineButton} href={`mailto:${CONTACT.email}`}>Pošalji e-mail →</a><button className={styles.aiButton} type="button" onClick={() => setChatOpen(true)}>🤖 PITAJ ETO.ME AI</button><p className={styles.contactSign}>Nema čekanja.<br /><em>Nema izgovora.</em></p></div>
+      </section>
+      <footer className={styles.footer}><div><strong>Brzo. Pouzdano. Profesionalno.</strong><span>Bez papirologije.</span></div><nav aria-label="Društvene mreže i e-mail"><a href="https://www.instagram.com/etome024/" target="_blank" rel="noopener noreferrer">Instagram →</a><a href="https://www.tiktok.com/@etome.24h" target="_blank" rel="noopener noreferrer">TikTok →</a><a href={`mailto:${CONTACT.email}`}>E-mail →</a></nav><small>EtoMe24h · Split • Dalmacija • Šire.</small></footer>
+      <nav className={styles.mobileContact} aria-label="Brzi kontakt"><a href={`tel:${CONTACT.phone}`}>☎ Pozovi</a><a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp →</a><a href="#upit">Pošalji upit →</a></nav>
 
       {selectedService && <div role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedService(null); }} style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,.82)', backdropFilter: 'blur(6px)' }}>
         <section ref={serviceDialog} role="dialog" aria-modal="true" aria-labelledby="service-modal-title" className={styles.serviceDialog} style={{ width: 'min(100%, 620px)', maxHeight: 'min(92vh, 850px)', overflowY: 'auto', background: '#151515', color: '#fff', border: '1px solid #393939', borderRadius: 22, boxShadow: '0 25px 90px rgba(0,0,0,.65)' }}>
@@ -138,6 +156,7 @@ export default function Home() {
           </div>
           <div style={{ padding: 22 }}>
             <p style={{ color: '#ddd', lineHeight: 1.6, margin: '0 0 18px' }}>{selectedService.description}</p>
+            {selectedService.additionalText && <p style={{ color: '#ddd', lineHeight: 1.6 }}>{selectedService.additionalText}</p>}
             {servicePhotos[selectedService.title] ? <ServiceGallery key={selectedService.title} title={selectedService.title} photos={servicePhotos[selectedService.title]} /> : <p style={{ color: '#bbb', lineHeight: 1.6 }}>Za Marketing još nema objavljene galerije radova.</p>}
             {selectedService.details ? <div style={{ color: '#ddd', lineHeight: 1.65, fontSize: 17, marginBottom: 20 }}>
               <h3 style={{ color: '#ffd400', fontSize: 21, margin: '0 0 16px' }}>{selectedService.details.heading}</h3>
