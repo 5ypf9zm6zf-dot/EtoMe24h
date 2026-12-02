@@ -35,7 +35,7 @@ export const servicePhotos = {
     { file: '11-poslije-o-i-en-podrum-isti-pod.jpg', caption: 'Podrum — stanje poda nakon metenja' },
     { file: '12-poslije-o-i-eno-drugi-kut-podruma.jpg', caption: 'Podrum — drugi kut nakon metenja' },
   ],
-  'Brod & wash': [
+  'Pranje i čišćenje': [
     { file: 'brod-wash-07.jpg', caption: 'Ručno pranje bokobrana broda spužvom' },
     { file: 'brod-wash-04.jpg', caption: 'Paluba i kokpit broda' },
     { file: 'brod-wash-05.jpg', caption: 'Detalj boka broda' },
