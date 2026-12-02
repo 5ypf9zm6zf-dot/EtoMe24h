@@ -52,9 +52,9 @@ export default function InquiryForm({ services, contact }) {
     <label htmlFor="inquiry-description">Opis posla<textarea id="inquiry-description" name="description" placeholder="Ukratko opiši što treba napraviti…" maxLength={1500} rows={3} required /></label>
     <label htmlFor="inquiry-contact">Kontakt<input id="inquiry-contact" name="contact" autoComplete="email" placeholder="Tvoj telefon ili e-mail" maxLength={150} required pattern=".*\S.*" /></label>
     <label htmlFor="inquiry-photo">Fotografija <span>(opcionalno, do 10 MB)</span><input id="inquiry-photo" name="photo" type="file" accept="image/*" onChange={selectPhoto} /></label>
-    <button className={styles.yellowButton} type="submit">Pripremi i pošalji upit ↗</button>
+    <button className={styles.yellowButton} type="submit">Pripremi i pošalji upit →</button>
     <p className={styles.formHelp}>Bez pohrane na stranici. Slanje potvrđuješ u WhatsAppu ili svojoj e-mail aplikaciji. Fotografiju dijeliš zasebno.</p>
     {notice && <p className={styles.formNotice} role="status">{notice}</p>}
-    {draft && <div className={styles.draft} aria-label="Pripremljeni upit"><pre>{draft}</pre><a className={styles.whatsappButton} href={`${contact.whatsapp}?text=${encodeURIComponent(draft)}`} target="_blank" rel="noopener noreferrer">Nastavi na WhatsApp ↗</a><a className={styles.outlineButton} href={`mailto:${contact.email}?subject=${encodeURIComponent('EtoMe — upit za posao')}&body=${encodeURIComponent(draft)}`}>Nastavi na e-mail ↗</a>{photo && <button className={styles.outlineButton} type="button" onClick={sharePhoto}>Podijeli upit i fotografiju ↗</button>}</div>}
+    {draft && <div className={styles.draft} aria-label="Pripremljeni upit"><pre>{draft}</pre><a className={styles.whatsappButton} href={`${contact.whatsapp}?text=${encodeURIComponent(draft)}`} target="_blank" rel="noopener noreferrer">Nastavi na WhatsApp →</a><a className={styles.outlineButton} href={`mailto:${contact.email}?subject=${encodeURIComponent('EtoMe — upit za posao')}&body=${encodeURIComponent(draft)}`}>Nastavi na e-mail →</a>{photo && <button className={styles.outlineButton} type="button" onClick={sharePhoto}>Podijeli upit i fotografiju →</button>}</div>}
   </form>;
 }

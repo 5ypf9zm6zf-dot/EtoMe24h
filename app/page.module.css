@@ -9,7 +9,7 @@
 .header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 36px; border-bottom: 1px solid #373323; }
 .wordmark { position: relative; font-weight: 950; font-style: italic; font-size: 30px; letter-spacing: -2px; white-space: nowrap; }
 .wordmark span, .heroBrand span { color: var(--yellow); }
-.wordmark i { font-size: 23px; color: var(--yellow); position: absolute; left: 3px; top: -19px; }
+
 .header nav { display: flex; flex-wrap: wrap; gap: 30px; font-size: 13px; font-weight: 700; }
 .header nav a { padding: 10px 0; }
 .header nav a:hover, .footer a:hover { color: var(--yellow); }
@@ -58,7 +58,7 @@
 .muted { color: #b8b7a9; }
 .areaPanel { border-color: transparent; background: radial-gradient(ellipse at center, #40380f55, transparent 75%); }
 .areaList { padding: 0; list-style: none; font-weight: 800; font-size: 25px; line-height: 1.5; margin: 28px 0; }
-.areaList li::before { content: '✓'; color: var(--yellow); margin-right: 14px; }
+.areaList li::before { content: ''; display: inline-block; width: 9px; height: 15px; border: solid var(--yellow); border-width: 0 3px 3px 0; transform: rotate(40deg); margin: 0 18px 2px 4px; }
 .spaceNote { background: var(--yellow); color: #111; padding: 17px; transform: rotate(-2deg); font-size: 22px; font-style: italic; font-weight: 950; line-height: 1.1; margin: 30px 0 20px; }
 .contactPanel { display: flex; flex-direction: column; gap: 10px; }
 .contactPanel h2 { font-size: 26px; margin-bottom: 0; }
