@@ -19,7 +19,7 @@ const services = [
   { title: 'Šut & odvoz', description: 'Odvoz šute i otpada – toboganom direkt u kombi.' },
   { title: 'Čišćenje', description: 'Čišćenje stanova, podruma i poslovnih prostora.' },
   { title: 'Dvorište', description: 'Košnja, krčenje, okućnice, maslinici i dvorišta.' },
-  { title: 'Pranje i čišćenje', description: 'Pranje brodova, terasa, kamenih površina, okućnica, dvorišta i drugih vanjskih prostora. Uklanjanje nečistoća, pranje i uređivanje – sve što treba da prostor ponovno zablista.', additionalText: 'Od palube do kamenog dvora – EtoMe rješava!' },
+  { title: 'Pranje i čišćenje', description: 'Pranje brodova, terasa, kamenih površina, okućnica, dvorišta i drugih vanjskih prostora. Uklanjanje nečistoća, pranje i uređivanje – sve što treba da prostor ponovno zablista.', additionalText: 'Od broda do podruma i dvora – EtoMe rješava!' },
   { title: 'Selidbe', description: 'Namještaj, stvari i odvoz bez filozofije.' },
   {
     title: 'MARKETING',
