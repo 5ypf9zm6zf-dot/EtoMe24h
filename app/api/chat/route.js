@@ -17,7 +17,34 @@ export async function POST(request) {
 
     let body;
     try {
-      body = await request.json();
+      const reader = request.body?.getReader();
+      if (!reader) {
+        throw new Error('Missing request body');
+      }
+
+      const chunks = [];
+      let totalBytes = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        totalBytes += value.byteLength;
+        if (totalBytes > MAX_REQUEST_BYTES) {
+          await reader.cancel();
+          return NextResponse.json(
+            { reply: 'Poruka je prevelika. Skrati je pa pokušaj ponovno.' },
+            { status: 413 }
+          );
+        }
+        chunks.push(value);
+      }
+
+      const payload = new Uint8Array(totalBytes);
+      let offset = 0;
+      for (const chunk of chunks) {
+        payload.set(chunk, offset);
+        offset += chunk.byteLength;
+      }
+      body = JSON.parse(new TextDecoder().decode(payload));
     } catch {
       return NextResponse.json(
         { reply: 'Poruka nije ispravna. Pokušaj ponovno.' },
