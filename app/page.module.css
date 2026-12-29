@@ -144,3 +144,23 @@
 .page .instagramButton { background: linear-gradient(110deg,#833ab4,#fd1d1d,#fcb045); color: #fff; }
 .page .appButton { background: #f4d21f; color: #111; }
 .page .facebookButton:hover, .page .instagramButton:hover, .page .appButton:hover { filter: brightness(1.12); }
+
+/* Clean, icon-first contact block */
+.contactPanel .phone { display:flex; align-items:center; gap:14px; }
+.contactPanel .phone svg { width:42px; height:42px; flex:0 0 42px; fill:currentColor; }
+.contactIconRow { display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:16px; padding:7px 0 12px; }
+.page .socialIcon { display:flex; align-items:center; justify-content:center; width:58px; height:58px; border-radius:16px; background:#1b1b19; border:1px solid #474332; transition:transform .15s, border-color .15s, filter .15s; }
+.page .socialIcon svg { display:block; width:31px; height:31px; }
+.page .socialIcon:nth-child(1) { color:#25d366; }
+.page .socialIcon:nth-child(2) { color:#0866ff; }
+.page .socialIcon:nth-child(3) { color:#e4405f; }
+.page .socialIcon:nth-child(4) { color:#f4f1e8; }
+.page .socialIcon:hover { transform:translateY(-2px); border-color:var(--yellow); filter:brightness(1.12); }
+.contactPanel .appButton, .contactPanel .aiButton { min-height:54px; width:100%; font-size:14px; }
+.contactPanel .aiButton { margin-top:0; }
+@media (max-width:700px) {
+ .contactPanel .phone { font-size:clamp(34px,9vw,40px); gap:12px; }
+ .contactPanel .phone svg { width:36px; height:36px; flex-basis:36px; }
+ .contactIconRow { justify-content:space-between; gap:10px; padding:8px 0 12px; }
+ .page .socialIcon { width:58px; height:58px; border-radius:15px; }
+}
