@@ -133,3 +133,14 @@
  .mobileContact a:nth-child(3) { color: var(--yellow); background: #282617; border: 1px solid #8a7724; }
 }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+
+
+.facebookReviews { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; width: fit-content; margin: 22px auto 16px; color: #1877f2 !important; font-size: 13px; font-weight: 900; text-align: center; }
+.facebookReviews svg { display: block; width: 42px; height: 42px; fill: currentColor; }
+.facebookReviews span { color: #f7f5ed; text-decoration: underline; text-underline-offset: 3px; }
+.facebookButton, .instagramButton, .appButton { min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 9px; border-radius: 5px; padding: 13px 15px; font-size: 13px; font-weight: 900; text-align: center; line-height: 1.4; }
+.page .facebookButton { background: #1877f2; color: #fff; }
+.facebookButton > span { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #1877f2; font-family: Arial,sans-serif; font-size: 19px; font-weight: 950; }
+.page .instagramButton { background: linear-gradient(110deg,#833ab4,#fd1d1d,#fcb045); color: #fff; }
+.page .appButton { background: #f4d21f; color: #111; }
+.page .facebookButton:hover, .page .instagramButton:hover, .page .appButton:hover { filter: brightness(1.12); }
